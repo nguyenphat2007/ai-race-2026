@@ -1,8 +1,9 @@
 FROM vllm/vllm-openai:v0.22.1
 
-RUN pip install auto-fp8 --no-cache-dir
+ENV CUDA_DEVICE_MAX_CONNECTIONS=1
+ENV VLLM_ATTENTION_BACKEND=FLASHINFER
+ENV VLLM_USE_V1=1
 
-COPY quantize.py /opt/quantize.py
 COPY entrypoint.sh /opt/entrypoint.sh
 RUN chmod +x /opt/entrypoint.sh
 

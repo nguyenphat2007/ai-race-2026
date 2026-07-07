@@ -1,6 +1,8 @@
 services:
   model:
     image: nguyenphat0207/ai-race-2026:latest
+    entrypoint:
+      - /opt/entrypoint.sh #Don't change this to vllm-server
     ports:
       - "8000:8000"
     shm_size: "4g"
