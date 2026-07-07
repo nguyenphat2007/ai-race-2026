@@ -1,0 +1,13 @@
+services:
+  model:
+    image: nguyenphat0207/ai-race-2026:latest
+    ports:
+      - "8000:8000"
+    shm_size: "4g"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
